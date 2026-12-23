@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/((?!assets/|favicon.svg|icons.svg|hero-slide-1.jpg|hero-slide-2.jpg|.*\\..*).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

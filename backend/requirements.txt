@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+pydantic-settings
+python-multipart
+groq
+google-genai
+edge-tts
+fpdf2
+uharfbuzz
+reportlab
+playwright
+Pillow

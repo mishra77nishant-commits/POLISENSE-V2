@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm --prefix frontend install && npm --prefix frontend run build",
+  "outputDirectory": "frontend/dist",
+  "framework": "vite",
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/((?!assets/|favicon.svg|icons.svg|hero-slide-1.jpg|hero-slide-2.jpg|.*\\..*).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

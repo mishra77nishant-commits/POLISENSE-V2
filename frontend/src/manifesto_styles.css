@@ -1,0 +1,358 @@
+/* POLISENSE AI — Manifesto Generator UI (Tricolor & NIC E-Governance Theme) */
+
+.nav-item {
+  width: calc(100% - 20px);
+  border: 1px solid transparent;
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nav-item:focus-visible {
+  outline: 2px solid #ff9933;
+  outline-offset: 2px;
+}
+
+/* Main two-column workspace */
+.manifesto-page .manifesto-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.03fr) minmax(0, 0.97fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* Form card */
+.manifesto-page .manifesto-form {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 26px 24px;
+  border: 1px solid #d5dfec;
+  border-top: 4px solid #ff9933;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(11, 36, 71, 0.06);
+}
+
+.manifesto-page .manifesto-form h2,
+.manifesto-page .manifesto-result h2 {
+  margin: 0 0 20px;
+  color: #0b2447;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.35px;
+}
+
+.manifesto-page .manifesto-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 15px;
+}
+
+.manifesto-page .manifesto-grid > label {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+  min-width: 0;
+  margin: 0;
+  color: #0b2447;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.45px;
+  line-height: 1.4;
+}
+
+.manifesto-page .manifesto-grid > .manifesto-wide {
+  grid-column: 1 / -1;
+}
+
+.manifesto-page .manifesto-grid input,
+.manifesto-page .manifesto-grid select,
+.manifesto-page .manifesto-grid textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 45px;
+  margin: 0;
+  padding: 10px 13px;
+  border: 1px solid #c5d3e6;
+  border-radius: 9px;
+  color: #132238;
+  background: #f9fbfd;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: normal;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.manifesto-page .manifesto-grid select {
+  cursor: pointer;
+}
+
+.manifesto-page .manifesto-grid select option {
+  color: #132238;
+  background: #ffffff;
+}
+
+.manifesto-page .manifesto-grid textarea {
+  min-height: 92px;
+  resize: vertical;
+  line-height: 1.65;
+}
+
+.manifesto-page .manifesto-grid input::placeholder,
+.manifesto-page .manifesto-grid textarea::placeholder {
+  color: #7c8da5;
+}
+
+.manifesto-page .manifesto-grid input:focus,
+.manifesto-page .manifesto-grid select:focus,
+.manifesto-page .manifesto-grid textarea:focus {
+  border-color: #e66a00;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.18);
+}
+
+.manifesto-page .manifesto-grid input[type="color"] {
+  min-height: 45px;
+  padding: 5px;
+  cursor: pointer;
+}
+
+.manifesto-page .generate-button {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 22px;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  background: linear-gradient(100deg, #ff9933 0%, #138808 55%, #0b2447 100%);
+  box-shadow: 0 6px 18px rgba(19, 136, 8, 0.22);
+  font-size: 14px;
+  font-weight: 800;
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.manifesto-page .generate-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.manifesto-page .generate-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.manifesto-page .form-note {
+  margin: 13px 0 0;
+  color: #53647d;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* Generated result card */
+.manifesto-page .manifesto-result {
+  min-width: 0;
+  min-height: 540px;
+  padding: 26px 24px;
+  border: 1px solid #d5dfec;
+  border-top: 4px solid #138808;
+  border-radius: 16px;
+  color: #132238;
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(11, 36, 71, 0.06);
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.manifesto-page .manifesto-result h2 {
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e2eaf4;
+}
+
+.manifesto-page .manifesto-result > p {
+  margin: 0;
+  color: #53647d;
+}
+
+.manifesto-page .manifesto-result pre {
+  margin: 0 0 20px;
+  color: #132238;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.manifesto-page .manifesto-result .error-message {
+  margin: 0 0 18px;
+}
+
+.manifesto-page .manifesto-result .generate-button {
+  margin-top: 8px;
+}
+
+/* Structured manifesto preview */
+.manifesto-page .manifesto-preview {
+  color: #132238;
+}
+
+.manifesto-page .manifesto-preview-cover {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 20px;
+  padding: 22px 20px;
+  border: 1px solid #c5d3e6;
+  border-left: 5px solid var(--manifesto-primary, #138808);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fff6ec 0%, #ffffff 50%, #eef9f0 100%);
+}
+
+.manifesto-page .manifesto-preview-kicker {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #e66a00;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.manifesto-page .manifesto-preview-cover h3 {
+  margin: 0 0 8px;
+  color: #0b2447;
+  font-size: 22px;
+  line-height: 1.35;
+  letter-spacing: -0.4px;
+}
+
+.manifesto-page .manifesto-preview-cover .manifesto-preview-subtitle {
+  margin: 0 0 14px;
+  color: #138808;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.manifesto-page .manifesto-preview-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 12px;
+  border-top: 1px solid #d5dfec;
+  color: #0b2447;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.manifesto-page .manifesto-preview-meta span {
+  display: inline-flex;
+  padding: 4px 10px;
+  border: 1px solid #c5d3e6;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.manifesto-page .manifesto-preview-section {
+  margin: 0 0 16px;
+  padding: 15px 16px;
+  border: 1px solid #d5dfec;
+  border-radius: 12px;
+  background: #f9fbfd;
+}
+
+.manifesto-page .manifesto-section-label {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: #e66a00;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+}
+
+.manifesto-page .manifesto-preview-section h4 {
+  margin: 0 0 7px;
+  color: #0b2447;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.manifesto-page .manifesto-preview-section p {
+  margin: 0;
+  color: #334155;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.manifesto-page .pdf-download-button {
+  margin: 0 0 8px !important;
+}
+
+.manifesto-page .manifesto-download-hint {
+  margin: 0 0 16px !important;
+  color: #53647d !important;
+  font-size: 11.5px;
+  text-align: left;
+}
+
+.manifesto-page .manifesto-preview-locked {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 14px;
+  border: 1px dashed #138808;
+  border-radius: 12px;
+  background: #eaf7ec;
+}
+
+.manifesto-page .manifesto-lock-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: #ffffff;
+  background: #138808;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.manifesto-page .manifesto-preview-locked strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #0b2447;
+  font-size: 12.5px;
+}
+
+.manifesto-page .manifesto-preview-locked p {
+  margin: 0;
+  color: #395144;
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+@media (max-width: 1100px) {
+  .manifesto-page .manifesto-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .manifesto-page .manifesto-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .manifesto-page .manifesto-grid > .manifesto-wide {
+    grid-column: auto;
+  }
+
+  .manifesto-page .manifesto-form,
+  .manifesto-page .manifesto-result {
+    padding: 19px 16px;
+  }
+}
