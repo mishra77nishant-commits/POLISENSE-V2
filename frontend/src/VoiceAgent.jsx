@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 
+const MAIN_BACKEND_URL = "https://polisense-v2-1.onrender.com";
+
 // Helper to set React input value and trigger synthetic events
 function setReactInputValue(element, value) {
   if (!element || value === undefined || value === null) return false;
@@ -319,7 +321,7 @@ export default function VoiceAgent({ currentPage, navigate, lang, toggleLang, to
         audioBlobUrlRef.current = null;
       }
 
-      const fullUrl = ttsUrl.startsWith("http") ? ttsUrl : `http://localhost:8000${ttsUrl}`;
+      const fullUrl = ttsUrl.startsWith("http") ? ttsUrl : `${MAIN_BACKEND_URL}${ttsUrl}`;
       const res = await fetch(fullUrl, { signal: abortCtrl.signal });
       if (!res.ok) throw new Error(`TTS HTTP ${res.status}`);
 
@@ -729,7 +731,7 @@ export default function VoiceAgent({ currentPage, navigate, lang, toggleLang, to
       const outgoingHistory = messagesRef.current.map((m) => ({ role: m.role, content: m.content }));
       formData.append("history", JSON.stringify(outgoingHistory));
 
-      const res = await fetch("http://localhost:8000/api/voice/process-audio", {
+      const res = await fetch(`${MAIN_BACKEND_URL}/api/voice/process-audio`, {
         method: "POST",
         body: formData,
       });
@@ -775,7 +777,7 @@ export default function VoiceAgent({ currentPage, navigate, lang, toggleLang, to
     setMessages([...messagesRef.current]);
 
     try {
-      const res = await fetch("http://localhost:8000/api/voice/process-text", {
+      const res = await fetch(`${MAIN_BACKEND_URL}/api/voice/process-text`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
